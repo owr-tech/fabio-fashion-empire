@@ -9,10 +9,14 @@ npm run dev      # http://localhost:3000 (redirige vers /fr)
 npm run build && npm start
 ```
 
+## Déploiement et partage
+- Le workflow `.github/workflows/deploy.yml` déploie sur Cloudflare depuis `main`. Il utilise le secret `CLOUDFLARE_API_TOKEN` de l'environnement GitHub `DEPLOYMENT` et le secret de dépôt `CLOUDFLARE_ACCOUNT_ID`.
+- Les aperçus WhatsApp utilisent les métadonnées Open Graph et les images `public/img/fabio-fashion-og-fr.jpg` / `public/img/fabio-fashion-og-en.jpg`. Définir la variable GitHub Actions `NEXT_PUBLIC_SITE_URL` sur l'URL HTTPS publique du site afin de générer des liens absolus corrects. Après le premier déploiement, utiliser l'URL `workers.dev` affichée par Cloudflare, définir cette variable, puis relancer le workflow.
+
 ## Où modifier le contenu
 - `lib/data.ts` : masterclass (dates, lieux, prix), coupes du catalogue, formations longues, **coordonnées** (`contact` : WhatsApp, e-mail, réseaux — vides pour l'instant). Les formulaires de réservation et de contact préparent un e-mail via l'application mail de l'utilisateur ; renseigner `contact.email` pour les activer.
 - `lib/dict.ts` : tous les textes FR et EN.
-- `app/globals.css` : palette rouge/blanc (`--color-brand: #C8102E`, etc.).
+- `app/globals.css` : palette rouge, blanc et noir.
 
 ## À vérifier avec le client (données reçues)
 1. Ouagadougou Édition 1 : « 9 au 14 novembre » sans année. Saisi comme **2025** (l'Édition 2 est en juin 2026).

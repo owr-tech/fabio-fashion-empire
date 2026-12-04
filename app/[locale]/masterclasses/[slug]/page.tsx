@@ -11,6 +11,7 @@ import {
   masterclasses,
 } from "@/lib/data";
 import { formatDateRange, formatMoney, getStatus } from "@/lib/format";
+import { createPageMetadata } from "@/lib/meta";
 import PageHero from "@/components/PageHero";
 import InquiryForm from "@/components/InquiryForm";
 
@@ -35,10 +36,12 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, m } = await load(params);
-  return {
-    title: m.title[locale],
-    description: `${formatDateRange(m, locale)} · ${m.city}`,
-  };
+  return createPageMetadata(
+    locale,
+    m.title[locale],
+    `${formatDateRange(m, locale)} · ${m.city}`,
+    `/${locale}/masterclasses/${m.slug}`,
+  );
 }
 
 export default async function MasterclassPage({ params }: Props) {
