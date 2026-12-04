@@ -18,7 +18,7 @@ export default async function AcademyPage({
     <>
       <PageHero title={t.academy.title} lead={t.academy.lead} />
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-16" data-gsap-reveal>
         <div className="wrap flex flex-col gap-8">
           <h2 className="max-w-3xl font-display text-3xl font-bold">
             {t.academy.longTitle}
@@ -52,7 +52,7 @@ export default async function AcademyPage({
         </div>
       </section>
 
-      <section className="bg-veil py-16">
+      <section className="bg-veil py-16" data-gsap-reveal>
         <div className="wrap flex flex-col items-start gap-4">
           <h2 className="max-w-3xl font-display text-3xl font-bold">
             {t.academy.masterTitle}
@@ -66,7 +66,7 @@ export default async function AcademyPage({
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-16" data-gsap-reveal>
         <div className="wrap grid gap-5 md:grid-cols-2">
           <div className="rounded-2xl border border-line p-7">
             <h2 className="font-display text-2xl font-bold">

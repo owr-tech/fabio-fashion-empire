@@ -70,7 +70,7 @@ export default async function MasterclassPage({ params }: Props) {
 
             <dl className="grid gap-4 sm:grid-cols-2">
               {facts.map(([k, v]) => (
-                <div key={k} className="rounded-2xl bg-atelier p-5">
+                <div key={k} className="rounded-2xl bg-atelier p-5" data-gsap-reveal>
                   <dt className="text-sm font-semibold uppercase tracking-wider text-muted">
                     {k}
                   </dt>

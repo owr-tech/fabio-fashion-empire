@@ -16,37 +16,61 @@ export default async function VideosPage({
   return (
     <>
       <PageHero title={v.title} lead={v.lead} />
-      <section className="bg-white py-16">
-        <div className="wrap grid gap-6 md:grid-cols-2">
-          <div className="flex flex-col gap-4 rounded-2xl border border-line p-7">
-            <span className="w-fit rounded-full bg-veil px-3 py-1 text-[13px] font-semibold text-brand">
-              {v.freeTitle}
-            </span>
-            <p className="text-lg leading-relaxed">{v.freeText}</p>
-            <ul className="flex flex-col gap-2">
-              {v.freeItems.map((i) => (
-                <li key={i} className="rounded-xl bg-atelier p-4">
-                  {i}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col gap-4 rounded-2xl bg-night p-7 text-white">
-            <span className="w-fit rounded-full bg-brand px-3 py-1 text-[13px] font-semibold text-white">
-              {v.premiumTitle}
-            </span>
-            <p className="text-lg leading-relaxed text-veil">{v.premiumText}</p>
-            <ul className="flex flex-col gap-2">
-              {v.premiumItems.map((i) => (
-                <li key={i} className="rounded-xl bg-white/10 p-4">
-                  {i}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="video-access-section" data-gsap-reveal>
+        <div className="wrap video-access-grid">
+          <article
+            className="video-access-card video-access-card-free"
+            data-gsap-reveal
+          >
+            <header className="video-access-card-header">
+              <span className="video-access-card-step">01</span>
+              <span className="video-access-card-label">{v.freeTitle}</span>
+            </header>
+            <div className="video-access-card-body">
+              <span className="video-access-watermark" aria-hidden="true">
+                01
+              </span>
+              <p className="video-access-description">{v.freeText}</p>
+              <ul className="video-access-list">
+                {v.freeItems.map((item, index) => (
+                  <li key={item}>
+                    <span aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+          <article
+            className="video-access-card video-access-card-premium"
+            data-gsap-reveal
+          >
+            <header className="video-access-card-header">
+              <span className="video-access-card-step">02</span>
+              <span className="video-access-card-label">{v.premiumTitle}</span>
+            </header>
+            <div className="video-access-card-body">
+              <span className="video-access-watermark" aria-hidden="true">
+                02
+              </span>
+              <p className="video-access-description">{v.premiumText}</p>
+              <ul className="video-access-list">
+                {v.premiumItems.map((item, index) => (
+                  <li key={item}>
+                    <span aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
-      <section className="bg-veil py-14">
+      <section className="bg-veil py-14" data-gsap-reveal>
         <div className="wrap flex flex-col gap-3">
           <h2 className="font-display text-3xl font-bold">{v.soonTitle}</h2>
           <p className="max-w-2xl leading-relaxed text-muted">{v.soonText}</p>

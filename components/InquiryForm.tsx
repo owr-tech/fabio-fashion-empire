@@ -64,7 +64,7 @@ export default function InquiryForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-6 sm:p-8"
+      className="form-luxury flex flex-col gap-5 rounded-2xl p-6 sm:p-8"
     >
       {isReservation && masterclass && (
         <div className="rounded-xl bg-veil p-4">

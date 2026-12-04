@@ -28,6 +28,7 @@ export default async function CountriesPage({
               <div
                 key={c.code}
                 className="flex flex-col gap-4 rounded-2xl border border-line p-7"
+                data-gsap-reveal
               >
                 <div>
                   <h2 className="font-display text-3xl font-bold">{c.city}</h2>

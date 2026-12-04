@@ -4,6 +4,7 @@ import { locales, resolveLocale } from "@/lib/i18n";
 import { getDict } from "@/lib/dict";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import GsapMotion from "@/components/GsapMotion";
 
 export const dynamicParams = false;
 
@@ -45,10 +46,11 @@ export default async function LocaleLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
         />
       </head>
       <body>
+        <GsapMotion />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white"

@@ -15,7 +15,7 @@ export default async function AboutPage({
   return (
     <>
       <PageHero title={t.about.title} lead={t.about.lead} />
-      <section className="bg-white py-16">
+      <section className="bg-white py-16" data-gsap-reveal>
         <div className="wrap grid gap-10 md:grid-cols-2">
           <div className="flex flex-col gap-4">
             <h2 className="font-display text-3xl font-bold">
@@ -43,7 +43,7 @@ export default async function AboutPage({
           </div>
         </div>
       </section>
-      <section className="bg-brand py-14 text-center text-white">
+      <section className="bg-brand py-14 text-center text-white" data-gsap-reveal>
         <p className="wrap font-display text-3xl font-bold sm:text-4xl">
           {t.baseline}
         </p>

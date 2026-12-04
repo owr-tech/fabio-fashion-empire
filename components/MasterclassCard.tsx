@@ -22,7 +22,10 @@ export default function MasterclassCard({
   const country = countries.find((c) => c.code === m.country)!;
 
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6">
+    <article
+      className="masterclass-card flex flex-col gap-4 rounded-2xl"
+      data-gsap-reveal
+    >
       <div className="flex flex-wrap items-center gap-2">
         <span
           className={`rounded-full px-3 py-1 text-[13px] font-semibold ${badge[status]}`}

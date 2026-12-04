@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 export default function ScrollReveal({
@@ -12,21 +9,13 @@ export default function ScrollReveal({
   className?: string;
   delay?: number;
 }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <motion.div
+    <div
       className={className}
-      initial={reduceMotion ? false : { opacity: 1, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.65,
-        delay: reduceMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      data-gsap-reveal
+      data-gsap-delay={delay}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

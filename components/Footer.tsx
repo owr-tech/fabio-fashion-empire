@@ -15,12 +15,12 @@ const links = [
 export default function Footer({ locale }: { locale: Locale }) {
   const t = getDict(locale);
   return (
-    <footer className="bg-brand text-white">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-3">
+    <footer className="site-footer">
+      <div className="wrap site-footer-main">
         <div className="flex flex-col gap-3">
           <Link
             href={`/${locale}`}
-            className="flex w-fit items-center"
+            className="site-brand"
             aria-label={t.brand}
           >
             <Image
@@ -28,23 +28,26 @@ export default function Footer({ locale }: { locale: Locale }) {
               alt={t.brand}
               width={64}
               height={64}
-              className="h-16 w-16 object-contain"
+              className="object-contain"
             />
+            <span className="site-brand-copy">
+              {t.brand}
+              <small>Academy &amp; Empire</small>
+            </span>
           </Link>
-          <p className="max-w-xs text-[15px] leading-relaxed text-veil">
+          <p className="max-w-xs text-sm leading-relaxed text-white/65">
             {t.baseline}
           </p>
         </div>
         <div className="flex flex-col gap-3">
-          <div className="text-sm font-semibold uppercase tracking-widest text-veil">
+          <div className="site-footer-label">
             {t.footer.explore}
           </div>
-          <ul className="flex flex-col gap-1">
+          <ul className="site-footer-links">
             {links.map(([key, path]) => (
               <li key={key}>
                 <Link
                   href={`/${locale}/${path}`}
-                  className="inline-flex min-h-11 items-center hover:underline"
                 >
                   {t.nav[key]}
                 </Link>
@@ -53,10 +56,10 @@ export default function Footer({ locale }: { locale: Locale }) {
           </ul>
         </div>
         <div className="flex flex-col gap-3">
-          <div className="text-sm font-semibold uppercase tracking-widest text-veil">
+          <div className="site-footer-label">
             {t.footer.where}
           </div>
-          <ul className="flex flex-col gap-2 text-[15px]">
+          <ul className="site-footer-links">
             {countries.map((c) => (
               <li key={c.code}>
                 {c.city}, {c.name[locale]}
@@ -65,8 +68,8 @@ export default function Footer({ locale }: { locale: Locale }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/15">
-        <div className="wrap py-5 text-sm text-veil">
+      <div className="site-footer-bottom">
+        <div className="wrap">
           © {new Date().getFullYear()} {t.brand}. {t.footer.rights}
         </div>
       </div>

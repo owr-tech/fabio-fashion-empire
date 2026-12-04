@@ -27,9 +27,9 @@ export default async function ContactPage({
   return (
     <>
       <PageHero title={c.title} lead={c.lead} />
-      <section className="bg-white py-16">
+      <section className="bg-white py-16" data-gsap-reveal>
         <div className="wrap grid items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5" data-gsap-reveal>
             <div>
               <h2 className="font-display text-2xl font-bold">
                 {t.forms.contactFormTitle}
@@ -41,7 +41,7 @@ export default async function ContactPage({
               kind="contact"
             />
           </div>
-          <aside className="flex flex-col gap-5">
+          <aside className="flex flex-col gap-5" data-gsap-reveal>
             <div className="flex flex-col gap-3 rounded-2xl bg-night p-7 text-white">
               <h2 className="font-display text-2xl font-bold">{c.consultTitle}</h2>
               <p className="leading-relaxed text-veil">{c.consultText}</p>
