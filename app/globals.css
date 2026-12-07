@@ -404,6 +404,75 @@ textarea::placeholder {
   writing-mode: vertical-rl;
 }
 
+.page-hero-interactive {
+  min-height: 420svh;
+  overflow: clip;
+}
+
+.page-hero-interactive .page-hero-inner {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(5rem, 10vh, 8rem) clamp(2rem, 4vh, 4rem);
+}
+
+.page-hero-interactive .page-hero-copy {
+  align-self: center;
+}
+
+.page-hero-interactive .page-hero-visual {
+  height: min(78vh, 54rem);
+  min-height: 22rem;
+  align-self: center;
+}
+
+.page-hero-viewer {
+  overflow: hidden;
+  background: transparent;
+}
+
+.page-hero-viewer .page-hero-index {
+  z-index: 3;
+  right: 0.9rem;
+  bottom: 1.3rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.corset-viewer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  margin: 0;
+  isolation: isolate;
+  background: transparent;
+}
+
+.corset-viewer-frame {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0.025);
+  transform-origin: center;
+  visibility: hidden;
+}
+
+.corset-viewer-frame:first-child {
+  transform: scaleX(1);
+  visibility: visible;
+}
+
+.corset-viewer-image {
+  object-fit: contain;
+  object-position: center;
+}
+
+.corset-viewer-image.is-mirrored {
+  transform: scaleX(-1);
+}
+
 main section.bg-white {
   background-color: #ffffff;
 }
@@ -1437,6 +1506,38 @@ main .rounded-xl {
     min-height: 13rem;
   }
 
+  .page-hero-interactive {
+    min-height: 300svh;
+  }
+
+  .page-hero-interactive .page-hero-inner {
+    height: 100svh;
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 1rem;
+    padding-block: 4.5rem 1.5rem;
+  }
+
+  .page-hero-interactive .page-hero-copy {
+    align-self: end;
+  }
+
+  .page-hero-interactive .page-hero-copy h1 {
+    max-width: 12ch;
+    font-size: clamp(2.25rem, 8vw, 3.7rem);
+  }
+
+  .page-hero-interactive .page-hero-lead {
+    margin-top: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .page-hero-interactive .page-hero-visual {
+    height: 54svh;
+    min-height: 15rem;
+  }
+
   .editorial-hero::before {
     display: none;
   }
@@ -1558,6 +1659,17 @@ main .rounded-xl {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .page-hero-interactive {
+    min-height: 0;
+  }
+
+  .page-hero-interactive .page-hero-inner {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 25rem;
   }
 
   .scroll-progress {
