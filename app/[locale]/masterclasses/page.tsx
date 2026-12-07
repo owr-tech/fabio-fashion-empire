@@ -5,6 +5,7 @@ import { masterclasses } from "@/lib/data";
 import { getStatus } from "@/lib/format";
 import PageHero from "@/components/PageHero";
 import MasterclassCard from "@/components/MasterclassCard";
+import InteractiveCorsetViewer from "@/components/InteractiveCorsetViewer";
 
 export const generateMetadata = makeMetadata("masterclasses");
 export const revalidate = 3600;
@@ -25,7 +26,12 @@ export default async function MasterclassesPage({
 
   return (
     <>
-      <PageHero title={t.masterclasses.title} lead={t.masterclasses.lead} />
+      <PageHero
+        title={t.masterclasses.title}
+        lead={t.masterclasses.lead}
+        interactive
+        visual={<InteractiveCorsetViewer locale={locale} />}
+      />
       <section className="bg-white py-16">
         <div className="wrap flex flex-col gap-14">
           {upcoming.length > 0 && (
